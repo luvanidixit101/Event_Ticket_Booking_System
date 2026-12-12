@@ -102,13 +102,23 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshots
 
-Place screenshots of the running application (Login, Event Listing, Event Details, My Bookings, and Admin Dashboard) in the `screenshots/` directory and embed them here:
+### Login
+![Login](screenshots/login.png)
 
-- `screenshots/login.png` — User Login & Registration
-- `screenshots/events.png` — Event Browsing & Filters
-- `screenshots/booking.png` — Ticket Booking & Confirmation
-- `screenshots/my-bookings.png` — Booking History & Cancellation
-- `screenshots/admin-dashboard.png` — Admin Overview & Event Management
+### User Dashboard
+![User Dashboard](screenshots/dashboard.png)
+
+### Events Discovery (Slider, Thumbnails & Popular Events)
+![Events Discovery](screenshots/events.png)
+
+### Event Details & Ticket Selection
+![Event Details](screenshots/event-details.png)
+
+### Booking Confirmation
+![Booking Confirmation](screenshots/booking-confirmation.png)
+
+### My Bookings
+![My Bookings](screenshots/my-bookings.png)
 
 ## My AI Usage
 
