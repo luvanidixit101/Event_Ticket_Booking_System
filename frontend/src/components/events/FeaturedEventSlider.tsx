@@ -146,23 +146,36 @@ const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => 
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          <div className="mt-3 flex items-center justify-center gap-1.5">
-            {events.map((ev, idx) => (
-              <button
-                key={ev.id}
-                type="button"
-                onClick={() => {
-                  setAnimate(true);
-                  setActiveIndex(idx);
-                }}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === normalizedDot
-                    ? "w-6 bg-[#e11d48]"
-                    : "w-2 bg-zinc-700 hover:bg-zinc-500"
-                }`}
-              />
-            ))}
+          <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1">
+            {events.map((ev, idx) => {
+              const isActive = idx === normalizedDot;
+              return (
+                <button
+                  key={ev.id}
+                  type="button"
+                  onClick={() => {
+                    setAnimate(true);
+                    setActiveIndex(idx);
+                  }}
+                  aria-label={`Select thumbnail ${ev.name}`}
+                  className={`group relative h-16 w-28 shrink-0 overflow-hidden rounded-lg border transition-all duration-300 ${
+                    isActive
+                      ? "border-[#e11d48] ring-2 ring-rose-500/40 opacity-100"
+                      : "border-zinc-800 opacity-55 hover:border-zinc-600 hover:opacity-90"
+                  }`}
+                >
+                  <img
+                    src={getEventImage(ev)}
+                    alt={ev.name}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <span className="absolute bottom-1 left-1.5 right-1.5 truncate text-left text-[10px] font-semibold text-white">
+                    {ev.name}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </>
       )}

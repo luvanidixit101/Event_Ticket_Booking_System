@@ -97,8 +97,52 @@ const EventList: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* IndiaEve-style featured poster slider */}
+      {/* IndiaEve-style featured poster slider with thumbnail strip */}
       <FeaturedEventSlider events={events} />
+
+      {/* Browse by Category Thumbnails */}
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-white">Explore Categories</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {[
+            { name: "Concert", img: "/images/concert.jpg" },
+            { name: "Conference", img: "/images/conference.jpg" },
+            { name: "Sports", img: "/images/sports.jpg" },
+            { name: "Theatre", img: "/images/theatre.jpg" },
+            { name: "Other", img: "/images/other.jpg" },
+          ].map((cat) => {
+            const active = filters.category === cat.name;
+            return (
+              <button
+                key={cat.name}
+                type="button"
+                onClick={() =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    category: active ? undefined : cat.name,
+                    page: 1,
+                  }))
+                }
+                className={`group relative h-24 overflow-hidden rounded-xl border text-left transition ${
+                  active
+                    ? "border-[#e11d48] ring-2 ring-rose-500/40"
+                    : "border-zinc-800 hover:border-zinc-600"
+                }`}
+              >
+                <img
+                  src={cat.img}
+                  alt={cat.name}
+                  className="h-full w-full object-cover opacity-70 transition duration-300 group-hover:scale-105 group-hover:opacity-90"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+                <span className="absolute bottom-2.5 left-3 text-sm font-bold text-white">
+                  {cat.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* IndiaEve-style Popular Events header + Today / Tomorrow / This Week / All pills */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
