@@ -18,6 +18,9 @@ function toLocalDateTimeInput(isoString?: string): string {
   return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
 
+const fieldClass =
+  "w-full rounded-lg border border-zinc-700 bg-[#0d0e12] px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-rose-500 focus:outline-none";
+
 const EventForm: React.FC<EventFormProps> = ({
   initialData,
   submitLabel,
@@ -71,16 +74,16 @@ const EventForm: React.FC<EventFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-zinc-800 bg-[#14161d] p-6">
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/50 px-4 py-3 text-sm text-rose-300">
           {error}
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="event_code" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="event_code" className="mb-1 block text-sm font-medium text-zinc-300">
             Unique Event Code *
           </label>
           <input
@@ -90,19 +93,19 @@ const EventForm: React.FC<EventFormProps> = ({
             value={eventCode}
             onChange={(e) => setEventCode(e.target.value)}
             placeholder="EVT-2026-01"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           />
         </div>
 
         <div>
-          <label htmlFor="category" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="category" className="mb-1 block text-sm font-medium text-zinc-300">
             Category *
           </label>
           <select
             id="category"
             value={category}
             onChange={(e) => setCategory(e.target.value as EventCategory)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -114,7 +117,7 @@ const EventForm: React.FC<EventFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor="name" className="mb-1 block text-sm font-medium text-slate-700">
+        <label htmlFor="name" className="mb-1 block text-sm font-medium text-zinc-300">
           Event Name *
         </label>
         <input
@@ -124,13 +127,13 @@ const EventForm: React.FC<EventFormProps> = ({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Summer Music Festival"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+          className={fieldClass}
         />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="venue" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="venue" className="mb-1 block text-sm font-medium text-zinc-300">
             Venue *
           </label>
           <input
@@ -140,12 +143,12 @@ const EventForm: React.FC<EventFormProps> = ({
             value={venue}
             onChange={(e) => setVenue(e.target.value)}
             placeholder="NSCI Dome, Mumbai"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           />
         </div>
 
         <div>
-          <label htmlFor="event_date" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="event_date" className="mb-1 block text-sm font-medium text-zinc-300">
             Event Date &amp; Time *
           </label>
           <input
@@ -154,14 +157,14 @@ const EventForm: React.FC<EventFormProps> = ({
             required
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="ticket_price" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="ticket_price" className="mb-1 block text-sm font-medium text-zinc-300">
             Ticket Price (₹) *
           </label>
           <input
@@ -173,12 +176,12 @@ const EventForm: React.FC<EventFormProps> = ({
             value={ticketPrice}
             onChange={(e) => setTicketPrice(e.target.value)}
             placeholder="500.00"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           />
         </div>
 
         <div>
-          <label htmlFor="total_seats" className="mb-1 block text-sm font-medium text-slate-700">
+          <label htmlFor="total_seats" className="mb-1 block text-sm font-medium text-zinc-300">
             Total Seats *
           </label>
           <input
@@ -189,13 +192,13 @@ const EventForm: React.FC<EventFormProps> = ({
             value={totalSeats}
             onChange={(e) => setTotalSeats(e.target.value)}
             placeholder="100"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className={fieldClass}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="description" className="mb-1 block text-sm font-medium text-slate-700">
+        <label htmlFor="description" className="mb-1 block text-sm font-medium text-zinc-300">
           Description *
         </label>
         <textarea
@@ -205,12 +208,12 @@ const EventForm: React.FC<EventFormProps> = ({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe the event schedule, artists, and highlights..."
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+          className={fieldClass}
         />
       </div>
 
       <div>
-        <label htmlFor="image" className="mb-1 block text-sm font-medium text-slate-700">
+        <label htmlFor="image" className="mb-1 block text-sm font-medium text-zinc-300">
           Event Image (Optional)
         </label>
         <input
@@ -218,23 +221,23 @@ const EventForm: React.FC<EventFormProps> = ({
           type="file"
           accept="image/*"
           onChange={(e) => setImage(e.target.files?.[0] || null)}
-          className="w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100"
+          className="w-full text-sm text-zinc-400 file:mr-4 file:rounded-lg file:border-0 file:bg-rose-600/20 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-rose-400 hover:file:bg-rose-600/30"
         />
       </div>
 
-      <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
+      <div className="flex justify-end gap-3 border-t border-zinc-800 pt-4">
         <button
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300 hover:border-zinc-500"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 disabled:opacity-60"
+          className="rounded-lg bg-[#e11d48] px-5 py-2 text-sm font-semibold text-white hover:bg-[#be123c] disabled:opacity-60"
         >
           {submitting ? "Saving..." : submitLabel}
         </button>

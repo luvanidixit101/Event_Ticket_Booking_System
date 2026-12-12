@@ -53,8 +53,8 @@ const EditEvent: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Edit Event</h1>
-        <p className="text-sm text-slate-500">Update event details. Historical booking prices remain preserved.</p>
+        <h1 className="text-2xl font-bold text-white">Edit Event</h1>
+        <p className="text-sm text-zinc-400">Update event details. Historical booking prices remain preserved.</p>
       </div>
       <EventForm
         initialData={event}

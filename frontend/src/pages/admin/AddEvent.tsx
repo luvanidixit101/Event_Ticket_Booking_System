@@ -27,8 +27,8 @@ const AddEvent: React.FC = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Add New Event</h1>
-        <p className="text-sm text-slate-500">Create a new bookable event with unique event code and seat capacity.</p>
+        <h1 className="text-2xl font-bold text-white">Add New Event</h1>
+        <p className="text-sm text-zinc-400">Create a new bookable event with unique event code and seat capacity.</p>
       </div>
       <EventForm
         submitLabel="Create Event"
