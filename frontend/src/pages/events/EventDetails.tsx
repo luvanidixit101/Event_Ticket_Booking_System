@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Calendar, CheckCircle2, MapPin, Ticket, Users } from "lucide-react";
+import { ArrowLeft, Calendar, CheckCircle2, MapPin, Users } from "lucide-react";
 import { eventService } from "../../services/eventService";
 import { bookingService } from "../../services/bookingService";
 import { EventItem } from "../../types/event";
 import { BookingItem } from "../../types/booking";
 import { formatCurrency, formatDateTime, getApiErrorMessage } from "../../utils/formatters";
+import { getEventImage } from "../../utils/eventImages";
 import { useNotification } from "../../context/NotificationContext";
 import Spinner from "../../components/common/Spinner";
 
@@ -144,17 +145,12 @@ const EventDetails: React.FC = () => {
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="h-64 w-full bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-700">
-              {event.image ? (
-                <img src={event.image} alt={event.name} className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center text-white/90">
-                  <Ticket className="mb-2 h-14 w-14 opacity-80" />
-                  <span className="text-sm font-semibold uppercase tracking-widest">
-                    {event.event_code}
-                  </span>
-                </div>
-              )}
+            <div className="h-64 w-full bg-slate-900 sm:h-80">
+              <img
+                src={getEventImage(event)}
+                alt={event.name}
+                className="h-full w-full object-cover"
+              />
             </div>
 
             <div className="p-6">

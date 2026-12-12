@@ -44,25 +44,30 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-2xl bg-gradient-to-r from-brand-700 to-indigo-600 p-6 text-white shadow-sm sm:p-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 p-6 text-white shadow-sm sm:p-8">
+        <img
+          src="/images/hero-banner.jpg"
+          alt="Events banner"
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
+        />
+        <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-100">
+            <p className="text-xs font-semibold uppercase tracking-widest text-rose-300">
               Welcome back
             </p>
             <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{user?.name}</h1>
-            <p className="mt-1 text-sm text-indigo-100">{user?.email}</p>
+            <p className="mt-1 text-sm text-slate-200">{user?.email}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               to="/events"
-              className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-brand-700 shadow-sm hover:bg-indigo-50"
+              className="rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700"
             >
               Browse Events
             </Link>
             <Link
               to="/profile"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur hover:bg-white/20"
             >
               <UserIcon className="h-4 w-4" />
               Profile

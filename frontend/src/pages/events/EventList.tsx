@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { CalendarX } from "lucide-react";
+import { CalendarX, Music, Briefcase, Trophy, Theater, Sparkles } from "lucide-react";
 import { eventService } from "../../services/eventService";
 import { EventItem, EventSearchParams } from "../../types/event";
 import { getApiErrorMessage } from "../../utils/formatters";
@@ -12,6 +12,14 @@ const INITIAL_FILTERS: EventSearchParams = {
   ordering: "event_date",
   page: 1,
 };
+
+const CATEGORY_TABS = [
+  { label: "All Events", value: "", icon: Sparkles },
+  { label: "Concert", value: "Concert", icon: Music },
+  { label: "Conference", value: "Conference", icon: Briefcase },
+  { label: "Sports", value: "Sports", icon: Trophy },
+  { label: "Theatre", value: "Theatre", icon: Theater },
+];
 
 const EventList: React.FC = () => {
   const { notify } = useNotification();
@@ -52,13 +60,53 @@ const EventList: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Upcoming Events</h1>
-          <p className="text-sm text-slate-500">
-            Browse, search, and book tickets for {count} upcoming event{count === 1 ? "" : "s"}.
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 text-white shadow-md">
+        <img
+          src="/images/hero-banner.jpg"
+          alt="Live events across India"
+          className="h-52 w-full object-cover opacity-55 sm:h-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent" />
+        <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10">
+          <span className="mb-2 inline-block w-fit rounded-full bg-rose-600/90 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider">
+            Live Experiences
+          </span>
+          <h1 className="max-w-xl text-2xl font-extrabold sm:text-4xl">
+            Discover &amp; Book Unforgettable Events
+          </h1>
+          <p className="mt-2 max-w-lg text-sm text-slate-200">
+            Showing {count} upcoming event{count === 1 ? "" : "s"} across concerts, conferences,
+            sports, and theatre.
           </p>
         </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2">
+        {CATEGORY_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const active = (filters.category || "") === tab.value;
+          return (
+            <button
+              key={tab.label}
+              type="button"
+              onClick={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  category: tab.value || undefined,
+                  page: 1,
+                }))
+              }
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                active
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       <EventFilterBar
@@ -74,7 +122,7 @@ const EventList: React.FC = () => {
           <CalendarX className="mb-3 h-10 w-10 text-slate-400" />
           <h2 className="text-lg font-semibold text-slate-800">No events found</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Try adjusting your search keywords or clearing filters.
+            Try adjusting your search keywords, city, or category filters.
           </p>
         </div>
       ) : (
