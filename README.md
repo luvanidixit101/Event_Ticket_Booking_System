@@ -102,23 +102,20 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshots
 
-### Login
-![Login](screenshots/login.png)
+### 1. Login
+![Login](screenshots/01-login.png)
 
-### User Dashboard
-![User Dashboard](screenshots/dashboard.png)
+### 2. User Dashboard
+![User Dashboard](screenshots/02-user-dashboard.png)
 
-### Events Discovery (Slider, Thumbnails & Popular Events)
-![Events Discovery](screenshots/events.png)
+### 3. Events Discovery (Slider, Thumbnails & Popular Events)
+![Events Discovery](screenshots/03-events-discovery.png)
 
-### Event Details & Ticket Selection
-![Event Details](screenshots/event-details.png)
+### 4. My Bookings
+![My Bookings](screenshots/04-my-bookings.png)
 
-### Booking Confirmation
-![Booking Confirmation](screenshots/booking-confirmation.png)
-
-### My Bookings
-![My Bookings](screenshots/my-bookings.png)
+### 5. Admin Dashboard
+![Admin Dashboard](screenshots/05-admin-dashboard.png)
 
 ## My AI Usage
 
