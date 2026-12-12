@@ -16,9 +16,10 @@ function getVisibleSlidesCount(): number {
 }
 
 const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [visibleSlides, setVisibleSlides] = useState<number>(getVisibleSlidesCount);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const onResize = () => setVisibleSlides(getVisibleSlidesCount());
@@ -27,33 +28,60 @@ const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => 
   }, []);
 
   const total = events.length;
-  const maxIndex = Math.max(0, total - visibleSlides);
+  const canLoop = total > visibleSlides;
+
+  // Append leading clones so forward transitions loop seamlessly round-robin
+  const trackEvents = canLoop
+    ? [...events, ...events.slice(0, visibleSlides)]
+    : events;
 
   useEffect(() => {
-    if (activeIndex > maxIndex) {
-      setActiveIndex(0);
-    }
-  }, [activeIndex, maxIndex]);
-
-  useEffect(() => {
-    if (maxIndex === 0 || paused) return;
+    if (!canLoop || paused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 3500);
+      setAnimate(true);
+      setActiveIndex((prev) => prev + 1);
+    }, 3200);
     return () => clearInterval(timer);
-  }, [maxIndex, paused]);
+  }, [canLoop, paused]);
 
   if (total === 0) return null;
 
+  const handleTransitionEnd = () => {
+    if (!canLoop) return;
+    if (activeIndex >= total) {
+      setAnimate(false);
+      setActiveIndex(activeIndex % total);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setAnimate(true));
+      });
+    }
+  };
+
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+    if (!canLoop) return;
+    if (activeIndex <= 0) {
+      setAnimate(false);
+      setActiveIndex(total);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setAnimate(true);
+          setActiveIndex(total - 1);
+        });
+      });
+    } else {
+      setAnimate(true);
+      setActiveIndex((prev) => prev - 1);
+    }
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    if (!canLoop) return;
+    setAnimate(true);
+    setActiveIndex((prev) => prev + 1);
   };
 
   const stepPercent = 100 / visibleSlides;
+  const normalizedDot = total > 0 ? activeIndex % total : 0;
 
   return (
     <section
@@ -64,12 +92,15 @@ const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => 
     >
       <div className="overflow-hidden">
         <div
-          className="-mx-2 flex transition-transform duration-700 ease-in-out"
+          onTransitionEnd={handleTransitionEnd}
+          className={`-mx-2 flex ${
+            animate ? "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" : ""
+          }`}
           style={{ transform: `translateX(-${activeIndex * stepPercent}%)` }}
         >
-          {events.map((ev) => (
+          {trackEvents.map((ev, idx) => (
             <div
-              key={ev.id}
+              key={`${ev.id}-${idx}`}
               className="w-full shrink-0 px-2 sm:w-1/2 lg:w-1/3"
             >
               <Link
@@ -95,7 +126,7 @@ const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => 
         </div>
       </div>
 
-      {maxIndex > 0 && (
+      {canLoop && (
         <>
           <button
             type="button"
@@ -116,14 +147,17 @@ const FeaturedEventSlider: React.FC<FeaturedEventSliderProps> = ({ events }) => 
           </button>
 
           <div className="mt-3 flex items-center justify-center gap-1.5">
-            {Array.from({ length: maxIndex + 1 }, (_, idx) => (
+            {events.map((ev, idx) => (
               <button
-                key={idx}
+                key={ev.id}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  setAnimate(true);
+                  setActiveIndex(idx);
+                }}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === activeIndex
+                  idx === normalizedDot
                     ? "w-6 bg-[#e11d48]"
                     : "w-2 bg-zinc-700 hover:bg-zinc-500"
                 }`}
