@@ -1,9 +1,10 @@
 # AI Chat History & Prompts
 
-This directory preserves the complete, unedited AI session transcript used to build and verify the **Event Ticket Booking System**, in accordance with the assessment's AI Usage Policy.
+This directory contains the professional prompt log and raw session export used during the development of the **Event Ticket Booking System**.
 
-## Included Sessions
+## Files
 
-| File | AI Tool | Description |
-| :--- | :--- | :--- |
-| [session-transcript.jsonl](session-transcript.jsonl) | Gemini (Antigravity) | Full raw conversation transcript covering project setup, TDD backend implementation (`accounts`, `events`, `bookings`), React + TypeScript + Tailwind frontend, IndiaEve-inspired UI, testing, and Git workflow. |
+| File | Description |
+| :--- | :--- |
+| [PROMPTS_LOG.md](PROMPTS_LOG.md) | Clean, structured Markdown log of all prompts and outcomes organized by development phase. |
+| [session-transcript.jsonl](session-transcript.jsonl) | Complete, unedited raw AI session export preserved verbatim per the assessment's AI Usage Policy. |
