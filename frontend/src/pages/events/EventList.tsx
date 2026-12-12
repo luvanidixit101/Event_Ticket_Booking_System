@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { CalendarX } from "lucide-react";
 import { eventService } from "../../services/eventService";
 import { EventItem, EventSearchParams } from "../../types/event";
 import { getApiErrorMessage } from "../../utils/formatters";
-import { getEventImage } from "../../utils/eventImages";
 import { useNotification } from "../../context/NotificationContext";
 import EventCard from "../../components/events/EventCard";
 import EventFilterBar from "../../components/events/EventFilterBar";
+import FeaturedEventSlider from "../../components/events/FeaturedEventSlider";
 import Spinner from "../../components/common/Spinner";
 
 type DateQuickTab = "all" | "today" | "tomorrow" | "week";
@@ -97,32 +97,8 @@ const EventList: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* IndiaEve-style featured poster carousel strip */}
-      {events.length > 0 && (
-        <section className="grid gap-4 sm:grid-cols-3">
-          {events.slice(0, 3).map((ev) => (
-            <Link
-              key={ev.id}
-              to={`/events/${ev.id}`}
-              className="group relative h-44 overflow-hidden rounded-xl border border-zinc-800 bg-[#14161d] shadow-lg"
-            >
-              <img
-                src={getEventImage(ev)}
-                alt={ev.name}
-                className="h-full w-full object-cover opacity-80 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <span className="inline-block rounded bg-[#e11d48] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
-                  {ev.category}
-                </span>
-                <h2 className="mt-1 line-clamp-1 text-sm font-bold text-white">{ev.name}</h2>
-                <p className="line-clamp-1 text-xs text-zinc-300">{ev.venue}</p>
-              </div>
-            </Link>
-          ))}
-        </section>
-      )}
+      {/* IndiaEve-style featured poster slider */}
+      <FeaturedEventSlider events={events} />
 
       {/* IndiaEve-style Popular Events header + Today / Tomorrow / This Week / All pills */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
